@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Conversation Company</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #2abcb0;
+            --yellow: #edaf62;
+            --red: #dc5c63;
+            --brown: #614b51;
+            --gray: #404643;
+            --off-white: #faf9f7;
+            --warm-white: #f5f3f0;
+            --text: #2a2a2a;
+            --text-muted: #6b6560;
+            --heading: 'Montserrat', sans-serif;
+            --body: 'DM Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--body);
+            background: var(--off-white);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* ==================== NAV ==================== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.25rem 0;
+            background: transparent;
+            transition: all 0.4s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(250, 249, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(64, 70, 67, 0.06);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo svg {
+            height: 22px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-family: var(--heading);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--green); }
+
+        .nav-cta {
+            background: var(--gray);
+            color: var(--off-white) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 100px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover { background: var(--brown) !important; }
+
+        /* ==================== SECTIONS ==================== */
+        section { position: relative; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .container--narrow { max-width: 800px; }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 880px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-family: var(--heading);
+            font-size: clamp(2.4rem, 5.2vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span { color: var(--green); }
+
+        .hero-sub {
+            font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 640px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray);
+            text-decoration: none;
+            border-bottom: 2px solid var(--green);
+            padding-bottom: 0.25rem;
+            transition: all 0.2s;
+        }
+
+        .hero-cta:hover { color: var(--green); }
+        .hero-cta svg { transition: transform 0.2s; }
+        .hero-cta:hover svg { transform: translateY(3px); }
+
+        /* Floating brand shapes */
+        .deco-shape {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .hero-shape-1 {
+            top: 10%;
+            right: 3%;
+            width: 200px;
+            opacity: 0.13;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-shape-2 {
+            bottom: 15%;
+            right: 22%;
+            width: 130px;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        .hero-shape-3 {
+            top: 40%;
+            right: 12%;
+            width: 100px;
+            opacity: 0.09;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .hero-shape-4 {
+            bottom: 30%;
+            right: 38%;
+            width: 65px;
+            opacity: 0.07;
+            animation: float 7s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        /* ==================== VIDEO ==================== */
+        .video-section { padding: 2rem 0 8rem; }
+
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(64, 70, 67, 0.1);
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: var(--gray);
+            cursor: pointer;
+        }
+
+        .video-placeholder {
+            width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            color: var(--off-white);
+        }
+
+        .play-btn {
+            width: 72px; height: 72px;
+            border-radius: 50%;
+            background: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .video-wrapper:hover .play-btn {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(42, 188, 176, 0.3);
+        }
+
+        .play-btn svg { margin-left: 3px; }
+
+        /* ==================== BENEFITS ==================== */
+        .benefits {
+            padding: 6rem 0;
+            background: var(--warm-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative shapes in benefits background */
+        .benefits-bg-shape {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .benefits-bg-shape-1 {
+            top: -30px;
+            right: -60px;
+            width: 220px;
+            opacity: 0.05;
+            transform: rotate(15deg);
+        }
+
+        .benefits-bg-shape-2 {
+            bottom: -40px;
+            left: -50px;
+            width: 180px;
+            opacity: 0.04;
+            transform: rotate(-10deg);
+        }
+
+        .benefits-title {
+            font-family: var(--heading);
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .benefit-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 1rem;
+            padding: 2.5rem 1.5rem;
+            border-radius: 16px;
+            background: var(--off-white);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(64, 70, 67, 0.06);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+        }
+
+        .benefit-text {
+            font-size: 1.05rem;
+            color: var(--text);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* ==================== PROBLEM ==================== */
+        .problem {
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-bg-shape {
+            position: absolute;
+            top: 50%;
+            right: -80px;
+            width: 300px;
+            opacity: 0.04;
+            transform: translateY(-50%) rotate(20deg);
+            pointer-events: none;
+        }
+
+        .section-label {
+            font-family: var(--heading);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .label-line {
+            width: 40px;
+            height: 2px;
+        }
+
+        .section-heading {
+            font-family: var(--heading);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+
+        .section-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 680px;
+        }
+
+        .section-body p { margin-bottom: 1.5rem; }
+        .section-body strong { color: var(--text); font-weight: 500; }
+
+        .highlight-line {
+            font-family: var(--heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray);
+            margin: 2.5rem 0;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--red);
+            line-height: 1.4;
+        }
+
+        /* ==================== THE SHIFT ==================== */
+        .shift {
+            padding: 6rem 0 8rem;
+            background: var(--gray);
+            color: var(--off-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shift .section-label { color: var(--green); }
+        .shift .label-line { background: var(--green); }
+        .shift .section-heading { color: var(--off-white); }
+        .shift .section-body { color: rgba(250, 249, 247, 0.7); max-width: 720px; }
+        .shift .section-body strong { color: var(--off-white); }
+
+        .shift-bigtext {
+            font-family: var(--heading);
+            font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--off-white);
+            margin: 2.5rem 0;
+            letter-spacing: -0.02em;
+        }
+
+        .shift-bigtext span { color: var(--green); }
+
+        .shift-shape-1 {
+            position: absolute;
+            right: -40px;
+            bottom: -40px;
+            width: 300px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .shift-shape-2 {
+            position: absolute;
+            left: -60px;
+            top: -30px;
+            width: 200px;
+            opacity: 0.04;
+            pointer-events: none;
+            transform: rotate(180deg);
+        }
+
+        /* ==================== HOW IT WORKS ==================== */
+        .how-it-works {
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .how-bg-shape {
+            position: absolute;
+            left: -100px;
+            bottom: 10%;
+            width: 250px;
+            opacity: 0.04;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step { position: relative; }
+
+        .step-number {
+            font-family: var(--heading);
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+        }
+
+        .step:nth-child(1) .step-number { color: var(--green); }
+        .step:nth-child(2) .step-number { color: var(--yellow); }
+        .step:nth-child(3) .step-number { color: var(--red); }
+
+        .step-title {
+            font-family: var(--heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--gray);
+        }
+
+        .step-desc {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: var(--text-muted);
+        }
+
+        /* ==================== WHO IT'S FOR ==================== */
+        .audience {
+            padding: 6rem 0 8rem;
+            background: var(--gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audience .section-label span { color: var(--yellow) !important; }
+        .audience .section-heading { color: var(--off-white); }
+
+        .audience-bg-shape {
+            position: absolute;
+            right: -70px;
+            top: 20%;
+            width: 200px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .audience-card {
+            background: var(--off-white);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(64, 70, 67, 0.06);
+        }
+
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+
+        .audience-card:nth-child(1)::before { background: var(--green); }
+        .audience-card:nth-child(2)::before { background: var(--yellow); }
+        .audience-card:nth-child(3)::before { background: var(--red); }
+
+        .audience-card-title {
+            font-family: var(--heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .audience-card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+
+        .audience-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .audience-list li {
+            font-size: 0.88rem;
+            color: var(--text);
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .audience-list li::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0.5rem;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            opacity: 0.35;
+        }
+
+        /* ==================== TESTIMONIALS ==================== */
+        .testimonials {
+            padding: 0 0 4rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .testimonials-bg-shape {
+            position: absolute;
+            left: 50%;
+            top: -60px;
+            width: 350px;
+            opacity: 0.03;
+            pointer-events: none;
+            transform: translateX(-50%) rotate(10deg);
+        }
+
+        .testimonial-track-wrapper {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .testimonial-track {
+            display: flex;
+            gap: 2rem;
+            animation: scroll-testimonials 35s linear infinite;
+            width: max-content;
+        }
+
+        .testimonial-card {
+            flex-shrink: 0;
+            width: 380px;
+            padding: 2.5rem;
+            border-radius: 16px;
+            background: var(--warm-white);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: var(--heading);
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1;
+            position: absolute;
+            top: 0.75rem;
+            left: 1.5rem;
+            opacity: 0.08;
+        }
+
+        .testimonial-card:nth-child(5n+1) { border-left: 3px solid var(--green); }
+        .testimonial-card:nth-child(5n+2) { border-left: 3px solid var(--yellow); }
+        .testimonial-card:nth-child(5n+3) { border-left: 3px solid var(--red); }
+        .testimonial-card:nth-child(5n+4) { border-left: 3px solid var(--brown); }
+        .testimonial-card:nth-child(5n+5) { border-left: 3px solid var(--green); }
+
+        .testimonial-quote {
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 1.25rem;
+        }
+
+        .testimonial-author {
+            font-family: var(--heading);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+        }
+
+        @keyframes scroll-testimonials {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-400px * 5)); }
+        }
+
+        /* ==================== VALUES ==================== */
+        .values {
+            padding: 8rem 0;
+            background: var(--warm-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .values-bg-shape-1 {
+            position: absolute;
+            top: -50px;
+            left: -40px;
+            width: 180px;
+            opacity: 0.04;
+            pointer-events: none;
+        }
+
+        .values-bg-shape-2 {
+            position: absolute;
+            bottom: -30px;
+            right: -60px;
+            width: 220px;
+            opacity: 0.04;
+            pointer-events: none;
+            transform: rotate(25deg);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .value-shape {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .value-title {
+            font-family: var(--heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .value-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ==================== CTA ==================== */
+        .cta-section {
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-bg-shape-1 {
+            position: absolute;
+            top: 20%;
+            left: -80px;
+            width: 180px;
+            opacity: 0.05;
+            pointer-events: none;
+            transform: rotate(-20deg);
+        }
+
+        .cta-bg-shape-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -60px;
+            width: 150px;
+            opacity: 0.05;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+
+        .cta-heading {
+            font-family: var(--heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-sub {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 1.5px solid rgba(64, 70, 67, 0.15);
+            border-radius: 100px;
+            font-family: var(--body);
+            font-size: 0.95rem;
+            background: var(--off-white);
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .cta-input:focus { border-color: var(--green); }
+
+        .cta-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 100px;
+            background: var(--gray);
+            color: var(--off-white);
+            font-family: var(--heading);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.01em;
+        }
+
+        .cta-button:hover { background: var(--brown); }
+
+        /* ==================== FOOTER ==================== */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid rgba(64, 70, 67, 0.08);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo svg {
+            height: 18px;
+            opacity: 0.5;
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .footer-mission {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            opacity: 0.5;
+            font-style: italic;
+        }
+
+        /* ==================== SCROLL ANIMATIONS ==================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 900px) {
+            .steps, .audience-grid, .values-grid, .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-shape-1, .hero-shape-2, .hero-shape-3, .hero-shape-4,
+            .benefits-bg-shape, .problem-bg-shape, .how-bg-shape, 
+            .audience-bg-shape, .testimonials-bg-shape,
+            .values-bg-shape-1, .values-bg-shape-2,
+            .cta-bg-shape-1, .cta-bg-shape-2, .shift-shape-2 {
+                display: none;
+            }
+
+            .nav-links { display: none; }
+
+            .cta-form { flex-direction: column; }
+
+            .footer-inner {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .testimonial-card { width: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV — Text Logo -->
+<nav id="nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">
+            <!-- TCC Text Logo inline -->
+            <svg viewBox="0 0 366.77 113.53" height="22">
+                <path fill="#edaf62" d="M105.95,8.9h-7.99v-4.29c0-2.59,2.13-4.66,4.72-4.59l3.27.09v8.78Z"/>
+                <path fill="#dc5c63" d="M105.95,30.79l-3.53-.1c-2.48-.07-4.46-2.1-4.46-4.59v-4.1h7.99v8.78Z"/>
+                <path fill="#2abcb0" d="M125.57,8.9h-7.99V.12l3.27-.09c2.58-.07,4.72,2,4.72,4.59v4.29Z"/>
+                <path fill="#614b51" d="M121.12,30.69l-3.53.1v-8.78h7.99v4.1c0,2.48-1.97,4.52-4.46,4.59Z"/>
+                <g>
+                    <path fill="#404643" d="M0,2.57V0h26.63v7.16h-9.03v23.59h-8.62V7.16h-4.4C2.05,7.16,0,5.11,0,2.57Z"/>
+                    <path fill="#404643" d="M29.74,30.79V.04h8.71v11.69h11.07V.04h8.62v30.75h-8.62v-11.64h-11.07v11.64h-8.71Z"/>
+                    <path fill="#404643" d="M64.22,30.75V0h24v7.29h-15.38v4.44h14.5v7.03h-14.5v4.7h15.98v7.29h-24.6Z"/>
+                    <path fill="#404643" d="M.81,56.56c0-1.96.33-3.9.99-5.85.66-1.94,1.68-3.69,3.07-5.24,1.39-1.55,3.14-2.8,5.25-3.75,2.11-.95,4.62-1.42,7.52-1.42,2.23,0,4.33.39,6.3,1.18,1.97.79,3.84,2.03,5.6,3.73l-5.36,5.27c-1.12-1.06-2.23-1.76-3.33-2.13-1.11-.36-2.18-.55-3.21-.55-1.49,0-2.75.27-3.8.81-1.04.54-1.89,1.24-2.55,2.1-.66.86-1.13,1.8-1.43,2.84-.29,1.04-.44,2.05-.44,3.04s.15,2,.44,3.01c.29,1.01.76,1.92,1.4,2.74.64.82,1.48,1.49,2.52,2,1.04.51,2.32.77,3.85.77.53,0,1.1-.06,1.72-.18.61-.12,1.24-.3,1.87-.55.63-.24,1.26-.56,1.89-.96.63-.4,1.22-.88,1.78-1.43l5.08,5.73c-1.76,1.74-3.67,2.98-5.73,3.71-2.06.73-4.26,1.1-6.6,1.1-3.02,0-5.59-.44-7.71-1.32-2.13-.88-3.86-2.05-5.21-3.52-1.35-1.47-2.34-3.17-2.97-5.1-.63-1.93-.95-3.94-.95-6.03Z"/>
+                    <path fill="#404643" d="M30.62,56.37c0-2.52.41-4.77,1.24-6.75.83-1.99,2-3.68,3.51-5.07,1.51-1.39,3.31-2.46,5.41-3.18,2.1-.73,4.4-1.09,6.92-1.09s4.82.36,6.91,1.07c2.09.71,3.89,1.76,5.4,3.13s2.68,3.06,3.51,5.07,1.25,4.29,1.25,6.83-.42,4.86-1.25,6.85c-.84,1.99-2.01,3.68-3.51,5.05-1.51,1.37-3.31,2.42-5.4,3.14-2.09.72-4.4,1.08-6.91,1.08s-4.82-.36-6.92-1.08c-2.1-.72-3.9-1.77-5.41-3.14-1.51-1.37-2.68-3.06-3.51-5.05s-1.24-4.28-1.24-6.85ZM39.32,56.37c0,1.29.2,2.47.61,3.54.41,1.07.99,1.99,1.74,2.74.75.76,1.63,1.35,2.66,1.78s2.15.64,3.37.64,2.41-.21,3.45-.64c1.04-.43,1.93-1.03,2.66-1.8.73-.77,1.29-1.69,1.68-2.74s.59-2.23.59-3.52c0-2.66-.75-4.77-2.26-6.34-1.51-1.57-3.54-2.35-6.11-2.35-1.23,0-2.36.21-3.39.63-1.04.42-1.92,1.02-2.66,1.8-.74.78-1.31,1.7-1.71,2.77s-.61,2.23-.61,3.48Z"/>
+                    <path fill="#404643" d="M69.14,67.15v-26.16h7.38l13.02,16.83c-.06-.9-.1-1.68-.14-2.35-.04-.66-.06-1.24-.07-1.72-.01-.48-.03-.9-.04-1.25s-.02-.68-.02-.96v-10.55h8.71v30.75h-7.34l-12.82-16.56.13,6.71v9.84h-4.2c-2.53,0-4.59-2.05-4.59-4.59Z"/>
+                    <path fill="#404643" d="M100.53,40.99h9.63l3.52,9.22,3.86,11.39,3.9-11.39,3.52-9.22h9.63l-12.78,30.88h-8.49l-12.78-30.88Z"/>
+                    <path fill="#404643" d="M137.12,71.74v-30.75h24v7.29h-15.38v4.44h14.5v7.03h-14.5v4.7h15.98v7.29h-24.6Z"/>
+                    <path fill="#404643" d="M166.86,71.74v-30.75h15.07c1.96,0,3.69.29,5.19.88,1.5.59,2.74,1.37,3.74,2.36,1,.99,1.75,2.12,2.27,3.39.52,1.27.77,2.59.77,3.97,0,.94-.1,1.85-.29,2.72-.19.87-.53,1.7-1.02,2.48s-1.15,1.51-2.01,2.2c-.86.69-1.93,1.31-3.23,1.87l8,10.36v.54h-9.6l-7.17-9.97h-3.02v9.97h-8.71ZM175.57,55.32h6.41c1.14,0,1.98-.36,2.51-1.07.53-.71.79-1.54.79-2.49s-.28-1.85-.84-2.64-1.41-1.18-2.55-1.18h-6.33v7.38Z"/>
+                    <path fill="#404643" d="M196.49,67.22l4.78-5.49c.76.73,1.53,1.32,2.33,1.78s1.58.81,2.36,1.06c.78.25,1.53.42,2.26.5s1.42.13,2.06.13c1.43,0,2.59-.24,3.48-.73.89-.49,1.34-1.15,1.34-1.99,0-1.56-1.71-2.49-5.13-2.81-1.67-.14-3.27-.39-4.79-.75-1.52-.36-2.86-.89-4-1.61-1.14-.71-2.05-1.69-2.72-2.92-.67-1.23-1.01-2.79-1.01-4.7,0-1.62.37-3.02,1.1-4.2.74-1.19,1.7-2.15,2.89-2.89,1.19-.74,2.56-1.3,4.11-1.66s3.13-.55,4.76-.55c2.32,0,4.4.28,6.24.84,1.84.56,3.6,1.5,5.28,2.82l-4.31,5.48c-1.06-.78-2.19-1.32-3.39-1.63-1.2-.31-2.47-.47-3.82-.47-.53,0-1.04.05-1.53.14s-.94.22-1.34.39c-.4.17-.72.4-.94.69-.23.29-.34.64-.34,1.05,0,.53.12.95.36,1.28.24.32.59.58,1.03.76.44.19.98.33,1.61.42.63.09,1.32.18,2.08.27,1.52.17,3.02.46,4.52.88s2.83,1.02,4,1.8c1.17.79,2.12,1.79,2.85,3.02.74,1.23,1.1,2.72,1.1,4.48s-.38,3.27-1.15,4.52c-.76,1.26-1.77,2.29-3.01,3.1s-2.68,1.41-4.3,1.8c-1.62.39-3.3.59-5.03.59-1.37,0-2.67-.06-3.88-.19-1.22-.13-2.37-.39-3.47-.79-1.1-.4-2.18-.96-3.23-1.67s-2.11-1.63-3.16-2.74Z"/>
+                    <path fill="#404643" d="M223.77,71.74l13.79-30.75h8.79l13.75,30.75h-9.31l-2.02-5.04h-13.75l-2.04,5.04h-9.22ZM237.97,59.41h7.85l-3.9-9.8-3.95,9.8Z"/>
+                    <path fill="#404643" d="M256.61,48.15v-7.16h26.63v7.16h-9.03v23.59h-4.03c-2.53,0-4.59-2.05-4.59-4.59v-19h-8.99Z"/>
+                    <path fill="#404643" d="M286.35,71.74v-30.75h8.62v30.75h-8.62Z"/>
+                    <path fill="#404643" d="M299.42,56.37c0-2.52.41-4.77,1.24-6.75.83-1.99,2-3.68,3.51-5.07s3.31-2.46,5.41-3.18c2.1-.73,4.4-1.09,6.92-1.09s4.82.36,6.91,1.07,3.89,1.76,5.4,3.13c1.51,1.37,2.68,3.06,3.51,5.07s1.25,4.29,1.25,6.83-.42,4.86-1.25,6.85c-.84,1.99-2.01,3.68-3.51,5.05s-3.31,2.42-5.4,3.14c-2.09.72-4.4,1.08-6.91,1.08s-4.82-.36-6.92-1.08c-2.1-.72-3.9-1.77-5.41-3.14s-2.68-3.06-3.51-5.05c-.83-1.99-1.24-4.28-1.24-6.85ZM308.12,56.37c0,1.29.2,2.47.61,3.54.41,1.07.99,1.99,1.73,2.74.75.76,1.63,1.35,2.66,1.78s2.15.64,3.37.64,2.41-.21,3.45-.64,1.93-1.03,2.66-1.8c.73-.77,1.29-1.69,1.68-2.74.39-1.06.59-2.23.59-3.52,0-2.66-.75-4.77-2.26-6.34-1.51-1.57-3.54-2.35-6.11-2.35-1.23,0-2.36.21-3.39.63s-1.92,1.02-2.66,1.8c-.74.78-1.31,1.7-1.71,2.77s-.61,2.23-.61,3.48Z"/>
+                    <path fill="#404643" d="M337.94,71.74v-30.75h7.38l13.02,16.83c-.06-.9-.1-1.68-.14-2.35s-.06-1.24-.07-1.72c-.02-.48-.03-.9-.04-1.25-.01-.36-.02-.68-.02-.96v-10.55h8.71v30.75h-7.34l-12.82-16.56.13,6.71v9.84h-8.79Z"/>
+                    <path fill="#404643" d="M.81,97.55c0-1.96.33-3.9.99-5.85.66-1.94,1.68-3.69,3.07-5.24s3.14-2.8,5.25-3.75c2.11-.95,4.62-1.42,7.52-1.42,2.23,0,4.33.39,6.3,1.18,1.97.79,3.84,2.03,5.6,3.73l-5.36,5.27c-1.12-1.06-2.23-1.76-3.33-2.13-1.11-.36-2.18-.55-3.21-.55-1.49,0-2.75.27-3.8.81-1.04.54-1.89,1.24-2.55,2.1-.66.86-1.13,1.8-1.43,2.84-.29,1.04-.44,2.05-.44,3.04s.15,2,.44,3.01c.29,1.01.76,1.92,1.4,2.74s1.48,1.49,2.52,2c1.04.51,2.32.77,3.85.77.53,0,1.1-.06,1.72-.18.61-.12,1.24-.3,1.87-.55.63-.24,1.26-.56,1.89-.96.63-.4,1.22-.88,1.78-1.43l5.08,5.73c-1.76,1.74-3.67,2.98-5.73,3.71-2.06.73-4.26,1.1-6.6,1.1-3.02,0-5.59-.44-7.71-1.32-2.13-.88-3.86-2.05-5.21-3.52-1.35-1.47-2.34-3.17-2.97-5.1-.63-1.93-.95-3.94-.95-6.03Z"/>
+                    <path fill="#404643" d="M30.62,97.36c0-2.52.41-4.77,1.24-6.75.83-1.99,2-3.68,3.51-5.07,1.51-1.39,3.31-2.46,5.41-3.18,2.1-.73,4.4-1.09,6.92-1.09s4.82.36,6.91,1.07c2.09.71,3.89,1.76,5.4,3.13s2.68,3.06,3.51,5.07,1.25,4.29,1.25,6.83-.42,4.86-1.25,6.85c-.84,1.99-2.01,3.68-3.51,5.05-1.51,1.37-3.31,2.42-5.4,3.14-2.09.72-4.4,1.08-6.91,1.08s-4.82-.36-6.92-1.08c-2.1-.72-3.9-1.77-5.41-3.14-1.51-1.37-2.68-3.06-3.51-5.05-.83-1.99-1.24-4.28-1.24-6.85ZM39.32,97.36c0,1.29.2,2.47.61,3.54s.99,1.99,1.74,2.74c.75.76,1.63,1.35,2.66,1.78s2.15.64,3.37.64,2.41-.21,3.45-.64c1.04-.43,1.93-1.03,2.66-1.8.73-.77,1.29-1.69,1.68-2.74s.59-2.23.59-3.52c0-2.66-.75-4.77-2.26-6.34-1.51-1.57-3.54-2.35-6.11-2.35-1.23,0-2.36.21-3.39.63-1.04.42-1.92,1.02-2.66,1.8-.74.78-1.31,1.7-1.71,2.77s-.61,2.23-.61,3.48Z"/>
+                    <path fill="#404643" d="M69.14,112.73v-30.75h9.09l8.08,10.42,8.08-10.42h9.05v26.16c0,2.53-2.05,4.59-4.59,4.59h-4.03v-18.31l-7.85,9.31h-1.54l-7.68-9.26v18.27h-8.62Z"/>
+                    <path fill="#404643" d="M109.56,108.14v-26.16h14.96c2.05,0,3.84.3,5.4.9,1.55.6,2.84,1.42,3.87,2.45,1.03,1.03,1.8,2.23,2.31,3.58.51,1.36.76,2.79.76,4.29,0,1.58-.25,3.04-.76,4.38-.51,1.34-1.29,2.51-2.33,3.51-1.05,1-2.34,1.8-3.88,2.38-1.54.58-3.33.89-5.38.92h-6.24v8.34h-4.12c-2.53,0-4.59-2.05-4.59-4.59ZM118.26,97.1h6.24c1.23,0,2.14-.37,2.74-1.12.6-.75.9-1.63.9-2.64s-.31-1.92-.92-2.69c-.61-.77-1.52-1.16-2.72-1.16h-6.24v7.61Z"/>
+                    <path fill="#404643" d="M134.42,112.73l13.79-30.75h8.79l13.75,30.75h-9.31l-2.02-5.04h-13.75l-2.04,5.04h-9.22ZM148.62,100.4h7.85l-3.9-9.8-3.95,9.8Z"/>
+                    <path fill="#404643" d="M173.26,112.73v-30.75h7.38l13.02,16.83c-.06-.9-.1-1.68-.14-2.35-.04-.66-.06-1.24-.07-1.72-.01-.48-.03-.9-.04-1.25s-.02-.68-.02-.96v-10.55h8.71v30.75h-7.34l-12.82-16.56.13,6.71v9.84h-8.79Z"/>
+                    <path fill="#404643" d="M204.78,82.35v-.36h9.78l6.37,10.55,6.65-10.55h9.78v.41l-12.2,18.1v12.24h-8.71v-12.24l-11.67-18.14Z"/>
+                </g>
+            </svg>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#who-its-for">Who It's For</a></li>
+            <li><a href="#values">Our Values</a></li>
+            <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>We took the oldest technology for human progress, and built a <span>modern way to run it.</span></h1>
+            <p class="hero-sub">We produce mastermind groups at scale. Easy to launch, not another thing to log into, powerful to learn from.</p>
+            <a href="#how-it-works" class="hero-cta">
+                See how it works
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Floating brand corner shapes -->
+    <div class="deco-shape hero-shape-1">
+        <svg viewBox="0 0 157.41 175.03"><path fill="#2abcb0" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+    </div>
+    <div class="deco-shape hero-shape-2">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#edaf62" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+    <div class="deco-shape hero-shape-3">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#dc5c63" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+    <div class="deco-shape hero-shape-4">
+        <svg viewBox="0 0 157.41 175.03"><path fill="#614b51" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="testimonial-track-wrapper">
+        <div class="testimonial-track">
+            <div class="testimonial-card">
+                <p class="testimonial-quote">Once the conversation started, I was like — oh, I get it. I got a lot out of this.</p>
+                <div class="testimonial-author">— Sam</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I love being in an intimate setting having what feels like one-on-one conversations with other business owners.</p>
+                <div class="testimonial-author">— Flo</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I got to hear different perspectives, do work, and leave with actual calls to action — not just a bunch of information.</p>
+                <div class="testimonial-author">— Julian</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I think it's one of the few Zoom meetings that I'm looking forward to.</p>
+                <div class="testimonial-author">— Participant</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I think I've learned more about myself and the world these last two months than my entire college experience.</p>
+                <div class="testimonial-author">— Participant</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">Once the conversation started, I was like — oh, I get it. I got a lot out of this.</p>
+                <div class="testimonial-author">— Sam</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I love being in an intimate setting having what feels like one-on-one conversations with other business owners.</p>
+                <div class="testimonial-author">— Flo</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I got to hear different perspectives, do work, and leave with actual calls to action — not just a bunch of information.</p>
+                <div class="testimonial-author">— Julian</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I think it's one of the few Zoom meetings that I'm looking forward to.</p>
+                <div class="testimonial-author">— Participant</div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">I think I've learned more about myself and the world these last two months than my entire college experience.</p>
+                <div class="testimonial-author">— Participant</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-section">
+    <div class="container">
+        <div class="video-wrapper reveal">
+            <div class="video-placeholder">
+                <div class="play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="6,3 20,12 6,21"/></svg>
+                </div>
+                <span style="font-size: 0.85rem; opacity: 0.6;">Watch the sizzle reel</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits">
+    <!-- Background decorative shapes -->
+    <div class="benefits-bg-shape benefits-bg-shape-1">
+        <svg viewBox="0 0 157.41 175.03"><path fill="#2abcb0" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+    </div>
+    <div class="benefits-bg-shape benefits-bg-shape-2">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#edaf62" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+
+    <div class="container">
+        <div class="benefits-grid">
+            <div class="benefit-item reveal reveal-delay-1">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 157.41 175.03"><path fill="#2abcb0" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+                </div>
+                <div class="benefit-text">Surface what your people actually think, need, and want</div>
+            </div>
+            <div class="benefit-item reveal reveal-delay-2">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 157.41 173.16"><path fill="#edaf62" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+                </div>
+                <div class="benefit-text">Turn passive members into active participants</div>
+            </div>
+            <div class="benefit-item reveal reveal-delay-3">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 157.41 173.16" style="transform: scaleX(-1);"><path fill="#dc5c63" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+                </div>
+                <div class="benefit-text">Generate testimonials directly from the source</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section class="problem">
+    <!-- Background shape -->
+    <div class="problem-bg-shape">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#dc5c63" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+    <div class="container container--narrow">
+        <div class="reveal">
+            <div class="section-label">
+                <div class="label-line" style="background: var(--red);"></div>
+                <span style="color: var(--red);">The Problem</span>
+            </div>
+            <h2 class="section-heading">We've accepted an absurdly low bar for "community."</h2>
+            <div class="section-body">
+                <p>Webinars aren't connection. WhatsApp groups aren't dialogue. And no one has ever been transformed in a random breakout room.</p>
+                <p>Meanwhile, the formats that actually change people (mastermind groups, peer advisory circles, the best dinner parties you've ever been to) have been around forever. Napoleon Hill championed them. AA proved they scale. YPO built an empire on them.</p>
+                <div class="highlight-line">The problem was never whether they work. The problem was making them easy to run.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- THE SHIFT -->
+<section class="shift">
+    <!-- Background shapes -->
+    <div class="shift-shape-1">
+        <svg viewBox="0 0 157.41 175.03"><path fill="#2abcb0" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+    </div>
+    <div class="shift-shape-2">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#edaf62" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+
+    <div class="container container--narrow">
+        <div class="reveal">
+            <div class="section-label">
+                <div class="label-line"></div>
+                <span>The Shift</span>
+            </div>
+            <div class="section-body">
+                <p>In the age of AI, knowledge is free. Courses are everywhere. Content is infinite.</p>
+            </div>
+            <div class="shift-bigtext">Who you think with is the <span>competitive advantage.</span></div>
+            <div class="section-body">
+                <p>A mastermind group is brainstorming, problem-solving, and peer accountability in one room. We built the infrastructure to make them repeatable, scalable, and rich with insight. <strong>You bring the people and the purpose, we handle the rest.</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+    <!-- Background shape -->
+    <div class="how-bg-shape">
+        <svg viewBox="0 0 157.41 175.03" style="transform: scaleX(-1);"><path fill="#614b51" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+    </div>
+
+    <div class="container">
+        <div class="reveal">
+            <div class="section-label">
+                <div class="label-line" style="background: var(--green);"></div>
+                <span style="color: var(--green);">How It Works</span>
+            </div>
+            <h2 class="section-heading">Design. Host. Learn.</h2>
+        </div>
+        <div class="steps">
+            <div class="step reveal reveal-delay-1">
+                <div class="step-number">01</div>
+                <div class="step-title">Design</div>
+                <p class="step-desc">We deploy a conversational intake that onboards participants, matches the perfect groups, and schedules sessions.</p>
+            </div>
+            <div class="step reveal reveal-delay-2">
+                <div class="step-number">02</div>
+                <div class="step-title">Host</div>
+                <p class="step-desc">Participants receive a single-click join link in a calendar invite (no new accounts). They are guided through structured prompts and reflections designed to create deep conversation.</p>
+            </div>
+            <div class="step reveal reveal-delay-3">
+                <div class="step-number">03</div>
+                <div class="step-title">Learn</div>
+                <p class="step-desc">After each session, both you and your participants receive key takeaways. First-party insights from real dialogue around what people are thinking, working through, and need help with. Not survey data. Human signal.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="audience" id="who-its-for">
+    <!-- Background shape -->
+    <div class="audience-bg-shape">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#edaf62" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+
+    <div class="container">
+        <div class="reveal">
+            <div class="section-label">
+                <div class="label-line" style="background: var(--yellow);"></div>
+                <span>Who It's For</span>
+            </div>
+            <h2 class="section-heading">Built for people who are done with one-way content.</h2>
+        </div>
+        <div class="audience-grid">
+            <div class="audience-card reveal reveal-delay-1">
+                <div class="audience-card-title">The Leader</div>
+                <p class="audience-card-desc">You have a vision, a following, or a project and want to build a mastermind community around it.</p>
+                <ul class="audience-list">
+                    <li>Coaches expanding beyond 1:1s</li>
+                    <li>Creators launching something new</li>
+                    <li>Builders developing new initiatives</li>
+                </ul>
+            </div>
+            <div class="audience-card reveal reveal-delay-2">
+                <div class="audience-card-title">The Community Owner</div>
+                <p class="audience-card-desc">You run a membership, course, or digital community and engagement has plateaued.</p>
+                <ul class="audience-list">
+                    <li>Turn lurkers into participants</li>
+                    <li>Give members something worth showing up for</li>
+                    <li>Learn what your people actually need</li>
+                </ul>
+            </div>
+            <div class="audience-card reveal reveal-delay-3">
+                <div class="audience-card-title">The Organization</div>
+                <p class="audience-card-desc">You lead an ERG, distributed team, or people program and webinars aren't working for you.</p>
+                <ul class="audience-list">
+                    <li>Structured space for people to think together</li>
+                    <li>Data that shows it's working</li>
+                    <li>Connection that doesn't feel corporate</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="values">
+    <!-- Background shapes -->
+    <div class="values-bg-shape-1">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#dc5c63" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+    <div class="values-bg-shape-2">
+        <svg viewBox="0 0 157.41 175.03"><path fill="#2abcb0" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+    </div>
+
+    <div class="container">
+        <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
+            <div class="section-label" style="justify-content: center;">
+                <div class="label-line" style="background: var(--green);"></div>
+                <span style="color: var(--green);">Our Values</span>
+                <div class="label-line" style="background: var(--green);"></div>
+            </div>
+        </div>
+        <div class="values-grid">
+            <div class="value-item reveal reveal-delay-1">
+                <div class="value-shape">
+                    <svg viewBox="0 0 157.41 175.03"><path fill="#2abcb0" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+                </div>
+                <div class="value-title">Small</div>
+                <p class="value-desc">Four people. Everyone speaks. Everyone is seen. Diversity of thought without the noise.</p>
+            </div>
+            <div class="value-item reveal reveal-delay-2">
+                <div class="value-shape">
+                    <svg viewBox="0 0 157.41 173.16"><path fill="#edaf62" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+                </div>
+                <div class="value-title">Human-Centered</div>
+                <p class="value-desc">Technology that serves connection, not replaces it. AI handles synthesis so humans can do what they're best at.</p>
+            </div>
+            <div class="value-item reveal reveal-delay-3">
+                <div class="value-shape">
+                    <svg viewBox="0 0 157.41 173.16" style="transform: scaleX(-1);"><path fill="#dc5c63" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+                </div>
+                <div class="value-title">Structure-Forward</div>
+                <p class="value-desc">The right prompts, the right pacing, the right group. Good containers unlock conversations that create magic.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+    <!-- Background shapes -->
+    <div class="cta-bg-shape-1">
+        <svg viewBox="0 0 157.41 173.16"><path fill="#edaf62" d="M69.56,171.17l-69.56,1.99V0h157.41v80.76c0,48.94-38.93,89.01-87.86,90.4Z"/></svg>
+    </div>
+    <div class="cta-bg-shape-2">
+        <svg viewBox="0 0 157.41 175.03"><path fill="#2abcb0" d="M157.41,175.03H0V1.88L64.39.04c50.94-1.46,93.03,39.44,93.03,90.4v84.59Z"/></svg>
+    </div>
+
+    <div class="container reveal">
+        <h2 class="cta-heading">Curious?</h2>
+        <p class="cta-sub">Drop your email and we'll reach out.</p>
+        <form class="cta-form" onsubmit="event.preventDefault(); this.innerHTML = '<p style=\'padding: 1rem; color: var(--green); font-family: var(--heading); font-weight: 700;\'>We\'ll be in touch soon.</p>';">
+            <input type="email" class="cta-input" placeholder="your@email.com" required>
+            <button type="submit" class="cta-button">Let's talk</button>
+        </form>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <svg viewBox="0 0 262.34 292.4" height="24">
+                    <path fill="#edaf62" d="M75.88,84.37H0v-40.77C0,19.03,20.29-.68,44.84.02l31.03.89v83.46Z"/>
+                    <path fill="#dc5c63" d="M75.88,292.4l-33.53-.96c-23.58-.67-42.35-19.99-42.35-43.58v-38.93h75.88v83.46Z"/>
+                    <path fill="#2abcb0" d="M262.34,84.37h-75.88V.91L217.5.02c24.55-.7,44.84,19.01,44.84,43.58v40.77Z"/>
+                    <path fill="#614b51" d="M219.99,291.44l-33.53.96v-83.46h75.88v38.93c0,23.59-18.77,42.9-42.35,43.58Z"/>
+                </svg>
+            </div>
+            <p class="footer-mission">Advancing people and organizations through conversation in the age of AI.</p>
+            <p class="footer-text">© 2026 The Conversation Company</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Scroll nav
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
