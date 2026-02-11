@@ -1246,10 +1246,12 @@
     <div class="container reveal">
         <h2 class="cta-heading">Curious?</h2>
         <p class="cta-sub">Drop your email and we'll reach out.</p>
-        <form class="cta-form" onsubmit="event.preventDefault(); this.innerHTML = '<p style=\'padding: 1rem; color: var(--green); font-family: var(--heading); font-weight: 700;\'>We\'ll be in touch soon.</p>';">
-            <input type="email" class="cta-input" placeholder="your@email.com" required>
+        <form class="cta-form" id="contact-form">
+            <input type="email" name="email" class="cta-input" placeholder="your@email.com" required>
             <button type="submit" class="cta-button">Let's talk</button>
         </form>
+        <p id="form-success" style="display: none; padding: 1rem; color: var(--green); font-family: var(--heading); font-weight: 700;">We'll be in touch soon.</p>
+        <p id="form-error" style="display: none; padding: 1rem; color: var(--red); font-family: var(--body); font-size: 0.9rem;">Something went wrong. Try emailing us directly.</p>
     </div>
 </section>
 
@@ -1286,6 +1288,34 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Formspree submission
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button');
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+        try {
+            const res = await fetch('https://formspree.io/f/xeelekgb', {
+                method: 'POST',
+                headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: form.querySelector('input[name="email"]').value })
+            });
+            if (res.ok) {
+                form.style.display = 'none';
+                document.getElementById('form-success').style.display = 'block';
+            } else {
+                document.getElementById('form-error').style.display = 'block';
+                btn.textContent = "Let's talk";
+                btn.disabled = false;
+            }
+        } catch {
+            document.getElementById('form-error').style.display = 'block';
+            btn.textContent = "Let's talk";
+            btn.disabled = false;
+        }
+    });
 </script>
 
 </body>
